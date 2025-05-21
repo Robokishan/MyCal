@@ -14,6 +14,11 @@ import { refreshAccessToken } from 'utils/microsoft/user'
 import { getTailWindColor, getUsers, upsertUser } from 'utils/user'
 import { getAccessToken } from 'utils/userApis'
 import Modal from './Modal'
+import CalendarHeader from './Calendar/Header/page'
+import Sidebar from './Calendar/Sidebar/page'
+import WeekView from './Calendar/WeekView/page'
+
+import '../css/WeekView.css'
 
 const getAllUsersEvent = async () => {
   const users = getUsers()
@@ -199,7 +204,7 @@ function App() {
   }
   return (
     <div className="bg-white">
-      <div className="px-4 sm:px-6 lg:px-8 mx-auto max-w-screen-xl">
+      {/* <div className="px-4 sm:px-6 lg:px-8 mx-auto max-w-screen-xl">
         <div className="text-center">
           <h2 className="text-base font-semibold tracking-wide text-blue-600 uppercase">
             Welcome to
@@ -317,7 +322,18 @@ form-select appearance-none
         disableDblClick={true}
         disableClick={false}
         isReadOnly={false}
-      />
+      /> */}
+
+      <div className="flex flex-col h-screen">
+        <CalendarHeader />
+        <div className="flex flex-1">
+          <Sidebar />
+          <div className="calendar-div">
+            <WeekView />
+          </div>
+          {/* <Month monthCalendar={monthCalendar} /> */}
+        </div>
+      </div>
     </div>
   )
 }

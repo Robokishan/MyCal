@@ -7,7 +7,7 @@ export const getUsers = (): User[] => {
   try {
     users = JSON.parse(localStorage.getItem(LOCAL_STORAGE_USERS_KEY) || '')
   } catch (error) {
-    toast.error('Users not found')
+    // toast.error('Users not found')
   }
   return users
 }
