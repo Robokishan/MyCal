@@ -1,11 +1,9 @@
 export function parseParms(str: string) {
-  var pieces = str.split('&'),
-    data = {} as any,
-    i,
-    parts
+  const pieces = str.split('&')
+  const data = {} as Record<string, string>
   // process each query pair
-  for (i = 0; i < pieces.length; i++) {
-    parts = pieces[i].split('=')
+  for (let i = 0; i < pieces.length; i++) {
+    const parts = pieces[i].split('=')
     if (parts.length < 2) {
       parts.push('')
     }

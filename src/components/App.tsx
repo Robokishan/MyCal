@@ -3,13 +3,12 @@ import Calendar from '@toast-ui/react-calendar'
 import { buildUrl } from 'build-url-ts'
 import Avatar from 'components/Avatar'
 import { useEffect, useRef, useState } from 'react'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { ISchedule } from 'tui-calendar'
 import { getCalenderEvents } from 'utils/calendar'
 import { getGoogleClientId, getMicrosoftClientId } from 'utils/google'
-import { getMicrosoftAcessToken } from 'utils/microsoft/calendar'
 import { refreshAccessToken } from 'utils/microsoft/user'
 import { getTailWindColor, getUsers, upsertUser } from 'utils/user'
 import { getAccessToken } from 'utils/userApis'
@@ -71,23 +70,16 @@ function App() {
       }
     ]
   }
-  const { isLoading, error, data } = useQuery('events', getAllUsersEvent)
+  const { isLoading, error, data } = useQuery({
+    queryKey: ['events'],
+    queryFn: getAllUsersEvent
+  })
   const [schedules, setschedules] = useState<ISchedule[]>([])
   const navigate = useNavigate()
   const [view, setview] = useState('week')
   const calendarRef = useRef<any>(undefined)
   const [isModalOpen, setisModalOpen] = useState(false)
   const redirect_uri = 'http://localhost:3000/callback'
-
-  const options = {
-    windowName: 'ConnectWithOAuth',
-    // windowOptions: 'location=0,status=0,width=800,height=400',
-    windowOptions:
-      'menubar=no,location=yes,resizable=yes,scrollbars=no,status=no',
-    callback: () => {
-      window.location.reload()
-    }
-  }
 
   // google url
   const googleauthurl = buildUrl('https://accounts.google.com', {
@@ -119,9 +111,6 @@ function App() {
     }
   )
 
-  const onClickSignin = () => {
-    window.open(googleauthurl, options.windowName, options.windowOptions)
-  }
   const onChangeSelect = (e: any) => {
     setview(e.target.value)
   }
@@ -129,49 +118,7 @@ function App() {
   useEffect(() => {
     if (data && data.length > 0) {
       const calenders = [] as ISchedule[]
-      data &&
-        data.length > 0 &&
-        data?.forEach((_cal) => _cal?.forEach((_c: any) => calenders.push(_c)))
-      const defaultCal = [
-        {
-          id: '1',
-          calendarId: '0',
-          title: 'TOAST UI Calendar Study',
-          category: 'time',
-          dueDateClass: '',
-          start: new Date().toISOString(),
-          end: new Date().toISOString()
-        },
-        {
-          id: '2',
-          calendarId: '0',
-          title: 'Practice',
-          category: 'milestone',
-          dueDateClass: '',
-          start: new Date().toISOString(),
-          end: new Date().toISOString(),
-          isReadOnly: true
-        },
-        {
-          id: '3',
-          calendarId: '0',
-          title: 'FE Workshop',
-          category: 'allday',
-          dueDateClass: '',
-          start: new Date().toISOString(),
-          end: new Date().toISOString(),
-          isReadOnly: true
-        },
-        {
-          id: '4',
-          calendarId: '0',
-          title: 'Report',
-          category: 'time',
-          dueDateClass: '',
-          start: new Date().toISOString(),
-          end: new Date().toISOString()
-        }
-      ]
+      data.forEach((_cal) => _cal?.forEach((_c: any) => calenders.push(_c)))
       setschedules(calenders)
     }
   }, [data])
@@ -209,10 +156,7 @@ function App() {
           </p>
           <p className="text-xl text-gray-400">Schedule your time</p>
           <p className="mt-5">
-            <Avatar
-              size="large"
-              src="https://kishanjoshi.dev/images/profile_pic.jpg"
-            />
+            <Avatar size="large" />
           </p>
           <div className="flex justify-center pt-5">
             <a href={googleauthurl}>
@@ -275,11 +219,7 @@ form-select appearance-none
           value={view}
         >
           {defaultOptions.viewModeOptions.map((option, index) => (
-            <option
-              selected={option.value == view}
-              value={option.value}
-              key={index}
-            >
+            <option value={option.value} key={index}>
               {option.title}
             </option>
           ))}

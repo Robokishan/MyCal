@@ -1,7 +1,7 @@
 import React, { ReactElement } from 'react'
 
 interface Props {
-  children: any
+  children: React.ReactNode
 }
 
 export default function index({ children }: Props): ReactElement {

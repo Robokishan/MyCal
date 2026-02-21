@@ -1,15 +1,17 @@
-import { toast } from 'react-toastify'
 import { COLORS, LOCAL_STORAGE_USERS_KEY } from './constants'
 import { MessageType, Providers, User } from './types'
 
 export const getUsers = (): User[] => {
-  let users = [] as User[]
-  try {
-    users = JSON.parse(localStorage.getItem(LOCAL_STORAGE_USERS_KEY) || '')
-  } catch (error) {
-    toast.error('Users not found')
+  const rawUsers = localStorage.getItem(LOCAL_STORAGE_USERS_KEY)
+  if (!rawUsers) {
+    return []
   }
-  return users
+
+  try {
+    return JSON.parse(rawUsers)
+  } catch {
+    return []
+  }
 }
 
 export const saveUser = (user: User): MessageType => {
@@ -64,7 +66,7 @@ export const getColor = (email: string, type: Providers) => {
     (_user) => _user.email === email && _user.type == type
   )
   if (index > -1) {
-    return COLORS[index][0]
+    return COLORS[index % COLORS.length][0]
   } else return 'red'
 }
 
@@ -75,6 +77,6 @@ export const getTailWindColor = (email: string, type: Providers) => {
     (_user) => _user.email === email && _user.type == type
   )
   if (index > -1) {
-    return COLORS[index][1]
-  } else 'bg-red-500'
+    return COLORS[index % COLORS.length][1]
+  } else return 'bg-red-500'
 }

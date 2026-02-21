@@ -1,6 +1,5 @@
 import React, { ReactElement } from 'react'
 import ReactModal from 'react-modal'
-import Text from '../../components/Text'
 
 interface ModalProps {
   modalIsOpen: boolean

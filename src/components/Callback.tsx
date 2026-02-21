@@ -1,7 +1,7 @@
-import { ReactElement, useEffect, useState } from 'react'
+import { ReactElement } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import Text from './Text'
 import { parseParms } from 'utils/parser'
 import googleapi from 'utils/googleapi'
@@ -38,7 +38,11 @@ const authenticateUser = async (token: string) => {
     token: user.token,
     jwt_token: user.id_token
   })
-  success ? toast.success(message) : toast.info(message)
+  if (success) {
+    toast.success(message)
+  } else {
+    toast.info(message)
+  }
   return _user
 }
 
@@ -46,15 +50,16 @@ export default function Callback(): ReactElement {
   const location = useLocation()
   const navigate = useNavigate()
   const params = parseParms(location.search.substring(1))
+  const code = params[AUTH_CODE_TOKEN] || ''
+  const { isLoading, error, data } = useQuery({
+    queryKey: ['Authenticate', code],
+    queryFn: () => authenticateUser(code),
+    enabled: Boolean(code)
+  })
 
-  if (!params[AUTH_CODE_TOKEN]) {
+  if (!code) {
     return <Text>Not Found</Text>
   }
-
-  const code = params[AUTH_CODE_TOKEN]
-  const { isLoading, error, data } = useQuery(['Authenticate', code], () =>
-    authenticateUser(code)
-  )
 
   return (
     <>
