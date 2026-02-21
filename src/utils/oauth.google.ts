@@ -1,6 +1,5 @@
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { getHeaders } from './AuthHelper'
 
 const parseErrorCode = (error: any) => {
   if (error.response) {

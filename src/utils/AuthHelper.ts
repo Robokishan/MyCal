@@ -2,9 +2,11 @@ import storage from './storage'
 export const getHeaders = async () => {
   try {
     const token = storage.getToken()
-    let Headers = {
+    const headers = {
       Authorization: 'Bearer ' + token
     }
-    return Headers
-  } catch (error) {}
+    return headers
+  } catch {
+    return undefined
+  }
 }

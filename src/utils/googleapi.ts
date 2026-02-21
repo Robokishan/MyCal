@@ -23,7 +23,7 @@ const googleapis = axios.create()
 // Request parsing interceptor
 googleapis.interceptors.request.use(
   async (config) => {
-    const headers = await getHeaders()
+    await getHeaders()
     config.baseURL = 'https://www.googleapis.com'
     // if (headers) config.headers = headers
     return config

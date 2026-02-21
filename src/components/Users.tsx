@@ -1,6 +1,5 @@
 import React, { ReactElement } from 'react'
-import { useQuery } from 'react-query'
-import Text from './Text'
+import { useQuery } from '@tanstack/react-query'
 import { getUsers, removeuser } from 'utils/user'
 import { getUserInfo } from 'utils/userApis'
 import { getMicrosoftUserInfo } from 'utils/microsoft/calendar'
@@ -27,10 +26,10 @@ const getAllUsersInfos = async () => {
 }
 
 export default function Users(): ReactElement {
-  const { isLoading, error, data, refetch } = useQuery(
-    'users',
-    getAllUsersInfos
-  )
+  const { isLoading, error, data, refetch } = useQuery({
+    queryKey: ['users'],
+    queryFn: getAllUsersInfos
+  })
 
   const navigate = useNavigate()
 
